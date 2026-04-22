@@ -1,11 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --font-display: 'Syne', 'Trebuchet MS', sans-serif;
+  --font-ui: 'Manrope', 'Segoe UI', sans-serif;
+
+  --color-accent: #0f766e;
+  --color-accent-light: #14b8a6;
+  --color-accent-strong: #10b981;
+  --color-ink: #032726;
+  --color-ink-soft: #1b4b49;
+
+  --color-marked: #d1fae5;
+  --color-marked-border: #10b981;
+  --color-winning: #a7f3d0;
+
+  --shadow-glass: 0 20px 80px rgba(6, 95, 70, 0.24);
+  --radius-glass: 1.2rem;
+}
+
+:root {
+  --app-bg:
+    radial-gradient(140% 100% at 10% 0%, rgba(167, 243, 208, 0.35) 0%, rgba(167, 243, 208, 0) 55%),
+    radial-gradient(120% 130% at 100% 0%, rgba(125, 211, 252, 0.32) 0%, rgba(125, 211, 252, 0) 58%),
+    radial-gradient(100% 120% at 50% 100%, rgba(20, 184, 166, 0.25) 0%, rgba(20, 184, 166, 0) 62%),
+    linear-gradient(145deg, #ecfffb 0%, #d7fbf5 45%, #cbf5f0 100%);
+  --glass-surface:
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.36) 55%,
+      rgba(221, 255, 247, 0.38) 100%
+    );
+  --glass-surface-strong:
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(219, 253, 245, 0.58) 70%,
+      rgba(192, 252, 238, 0.48) 100%
+    );
+  --glass-border: rgba(20, 184, 166, 0.28);
+  --glass-border-strong: rgba(15, 118, 110, 0.38);
+  --glass-shadow: 0 24px 60px rgba(8, 95, 84, 0.2);
+  --glass-shadow-soft: 0 12px 32px rgba(10, 97, 86, 0.16);
 }
 
 html,
@@ -16,6 +53,120 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background: var(--app-bg);
+  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(5, 150, 105, 0.04) 0,
+      rgba(5, 150, 105, 0.04) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+  opacity: 0.7;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(110, 231, 183, 0.4), transparent 24%),
+    radial-gradient(circle at 82% 24%, rgba(103, 232, 249, 0.3), transparent 26%),
+    radial-gradient(circle at 52% 92%, rgba(45, 212, 191, 0.24), transparent 32%);
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-panel {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.glass-panel-strong {
+  background: var(--glass-surface-strong);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.glass-chip {
+  background: linear-gradient(145deg, rgba(236, 255, 251, 0.95), rgba(186, 251, 233, 0.72));
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  box-shadow: var(--glass-shadow-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.neon-title {
+  font-family: var(--font-display);
+  background: linear-gradient(100deg, #065f46, #0d9488 42%, #0f766e 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(20, 184, 166, 0.35),
+    0 10px 24px rgba(13, 148, 136, 0.24),
+    0 0 38px rgba(45, 212, 191, 0.24);
+}
+
+.animate-float-slow {
+  animation: float-slow 10s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 7s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@keyframes float-fast {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+@keyframes modal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
